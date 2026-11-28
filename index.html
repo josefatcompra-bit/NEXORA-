@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="NEXORA ofrece servicios digitales para impulsar tu negocio.">
+<title>NEXORA — Servicios digitales para tu negocio</title>
+<style>
+:root{--bg:#080b12;--panel:#101621;--panel2:#151e2b;--line:rgba(255,255,255,.09);--text:#f4f7fb;--muted:#a4afc0;--lime:#c7ff65;--cyan:#7be7e2;--purple:#9b8cff;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#26304a 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.11em}.mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--lime),var(--cyan));display:grid;place-items:center;color:#111;font-weight:950}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}.navright{display:flex;align-items:center;gap:14px}.login{color:var(--muted);font-size:14px}.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:750;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:9px}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:var(--lime);color:#111}.secondary{background:#ffffff0d;color:white;border:1px solid var(--line)}.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.03fr .97fr;gap:52px;align-items:center}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 15px var(--lime)}h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:20px 0}.gradient{background:linear-gradient(100deg,var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:18px;max-width:550px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 22px}.micro{font-size:12px;color:#8995a8}.visual{position:relative}.dashboard{background:linear-gradient(145deg,#172130,#0e141e);border:1px solid #ffffff20;border-radius:26px;padding:20px;box-shadow:0 30px 90px #0008;transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}.dashhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dashhead strong{font-size:13px}.live{font-size:10px;color:var(--lime);background:#c7ff6515;padding:6px 9px;border-radius:20px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#ffffff08;border:1px solid var(--line);padding:16px;border-radius:16px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:27px;margin:5px 0}.up{color:var(--lime);font-size:11px}.chart{height:145px;margin-top:14px;background:#ffffff06;border:1px solid var(--line);border-radius:16px;padding:13px;position:relative;overflow:hidden}.chart label{font-size:11px;color:var(--muted)}.bars{height:85px;display:flex;align-items:end;gap:8px;margin-top:9px}.bars i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(0deg,#7be7e2,var(--lime));opacity:.85}.float{position:absolute;right:-22px;bottom:30px;background:#1b2634;border:1px solid #ffffff22;padding:13px 17px;border-radius:15px;box-shadow:0 15px 40px #0008;font-size:12px}.float b{color:var(--lime);font-size:17px;display:block}.trusted{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0;text-align:center;color:#788598;font-size:11px;letter-spacing:.13em}.trusted strong{color:#c0c8d4;font-size:14px;letter-spacing:.04em;margin:0 20px}.section{padding:86px 0}.sectionhead{max-width:660px;margin-bottom:34px}.sectionhead h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;line-height:1.08;margin:12px 0}.sectionhead p{color:var(--muted)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature,.pricecard,.step{background:linear-gradient(150deg,#151e2b,#0e141d);border:1px solid var(--line);border-radius:var(--radius);padding:25px}.feature .ico{width:43px;height:43px;border-radius:14px;background:#c7ff6518;color:var(--lime);display:grid;place-items:center;font-size:21px}.feature h3{margin:20px 0 8px}.feature p,.step p{color:var(--muted);font-size:14px;margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.num{color:var(--lime);font-size:12px;font-weight:850;letter-spacing:.12em}.step h3{margin:12px 0 8px}.pricing{background:radial-gradient(ellipse at 50% 0,#1b2a2a 0,transparent 55%)}.pricecard{position:relative}.pricecard.popular{border-color:#c7ff6570;box-shadow:0 0 0 1px #c7ff6520}.tag{position:absolute;top:16px;right:16px;background:var(--lime);color:#10140b;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:850}.pricecard h3{margin:0}.price{font-size:39px;font-weight:850;letter-spacing:-.05em;margin:18px 0 2px}.price span{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.pricecard p{color:var(--muted);font-size:13px;min-height:40px}.pricecard ul{padding:0;list-style:none;color:#d4dbe5;font-size:13px;line-height:2.2;margin:22px 0}.pricecard li:before{content:"✓";color:var(--lime);margin-right:9px}.pricecard .btn{width:100%}.calcbox{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:linear-gradient(135deg,#17232a,#111824);border:1px solid var(--line);border-radius:26px;padding:32px}.calcbox h2{font-size:34px;line-height:1.1;margin:10px 0}.calcbox p{color:var(--muted)}.calcfields{display:grid;gap:14px}.field label{display:block;color:#b5c0cf;font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;background:#080e17;border:1px solid var(--line);color:white;border-radius:12px;padding:12px;outline:none}.result{border:1px solid #c7ff6540;background:#c7ff650c;padding:16px;border-radius:14px}.result small{color:var(--muted)}.result strong{display:block;font-size:30px;color:var(--lime)}.faq{max-width:800px}.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{color:var(--muted);font-size:14px}.cta{padding:65px 30px;text-align:center;border-radius:28px;background:linear-gradient(120deg,#c7ff65,#7be7e2);color:#10150d}.cta h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 auto 14px;max-width:650px}.cta p{color:#29372c;max-width:530px;margin:0 auto 24px}.cta .btn{background:#10150d;color:white}.footer{padding:35px 0;color:#7f8b9d;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#eaffca;color:#10150d;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:60px 0}.visual{max-width:600px}.grid3,.steps{grid-template-columns:1fr}.calcbox{grid-template-columns:1fr}.float{right:-5px}.section{padding:65px 0}}@media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.login{display:none}.dashboard{padding:13px;transform:none}.stat{padding:12px}.stat b{font-size:22px}.hero p{font-size:16px}.actions .btn{width:100%}.calcbox{padding:22px}}
+
+.payment-wrap{padding:45px 0 70px}.payment-card{max-width:720px;margin:auto;background:linear-gradient(145deg,#151e2b,#0e141d);border:1px solid #ffffff20;border-radius:24px;padding:26px}.payment-card h2{margin:8px 0 6px;font-size:30px}.payment-card p{color:var(--muted)}.bankdata{background:#080e17;border:1px solid var(--line);padding:17px;border-radius:15px;margin:18px 0}.bankrow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}.bankrow span{color:var(--muted);font-size:13px}.bankrow strong{overflow-wrap:anywhere}.clabe{font-size:20px;letter-spacing:.06em;color:var(--lime)}.uploadbox{display:grid;gap:10px;margin-top:18px}.uploadbox input{width:100%;color:var(--muted);background:#080e17;border:1px dashed #ffffff35;border-radius:12px;padding:14px}.notice{font-size:12px;color:#a4afc0;background:#ffffff08;padding:12px;border-radius:12px}.preview{max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;display:none}
+
+
+.tracking-card{max-width:760px;margin:auto;background:linear-gradient(145deg,#151e2b,#0e141d);border:1px solid #ffffff20;border-radius:24px;padding:26px}.tracking-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.tracking-form label{display:block;color:#b5c0cf;font-size:12px;margin-bottom:7px}.tracking-form input{width:100%;background:#080e17;border:1px solid var(--line);color:white;border-radius:12px;padding:12px}.tracking-result{margin-top:20px;padding:18px;background:#080e17;border:1px solid var(--line);border-radius:16px}.track-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:20px 0}.track-step{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px 7px;text-align:center;font-size:11px;color:var(--muted)}.track-step .track-dot{width:24px;height:24px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;background:#263243;color:#a4afc0;font-weight:800}.track-step.done{border-color:#c7ff6560;color:#eaf7d5}.track-step.done .track-dot{background:var(--lime);color:#111}.track-step.current{border-color:var(--lime);color:var(--lime)}.track-step.current .track-dot{background:#c7ff6520;color:var(--lime);border:1px solid var(--lime)}.track-note{color:var(--muted);font-size:13px}.tracking-result[hidden]{display:none!important}@media(max-width:650px){.tracking-form{grid-template-columns:1fr}.track-steps{grid-template-columns:1fr;gap:8px}.track-step{display:flex;align-items:center;text-align:left;gap:10px;padding:9px}.track-step .track-dot{margin:0;flex:0 0 24px}}
+
+.ai-card{background:linear-gradient(145deg,#151e2b,#0e141d);border:1px solid #c7ff6540;border-radius:24px;padding:26px;max-width:900px;margin:auto}.ai-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ai-form .full{grid-column:1/-1}.ai-form label{display:block;color:#b5c0cf;font-size:12px;margin-bottom:7px}.ai-form input,.ai-form select,.ai-form textarea{width:100%;background:#080e17;border:1px solid var(--line);color:white;border-radius:12px;padding:12px;outline:none}.ai-form textarea{min-height:130px;resize:vertical}.ai-result{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e17;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;color:#e7edf5;font-size:14px;line-height:1.7}.ai-result[hidden]{display:none}.ai-note{font-size:12px;color:#a4afc0}.ai-form button:disabled{opacity:.6;cursor:wait}@media(max-width:650px){.ai-form{grid-template-columns:1fr}.ai-form .full{grid-column:auto}}
+
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#"><span class="mark">N</span>NEXORA</a>
+  <nav class="navlinks"><a href="#soluciones">Servicios</a><a href="#como-funciona">Cómo funciona</a><a href="#precios">Precios</a><a href="#seguimiento">Consultar pedido</a></nav>
+  <div class="navright"><a class="login" href="#precios">Iniciar sesión</a><a class="btn primary" href="#contacto">Empieza ahora ↗</a></div>
+</header>
+<main>
+<section class="wrap hero">
+ <div>
+  <div class="eyebrow"><span class="dot"></span> Servicios digitales para impulsar negocios</div>
+  <h1>Menos tareas.<br><span class="gradient">Más crecimiento.</span></h1>
+  <p>Diseños y soluciones digitales para presentar tu negocio, promocionar tus productos y llegar a más clientes.</p>
+  <div class="actions"><a class="btn primary" href="#precios">Ver servicios ↗</a><a class="btn secondary" href="#como-funciona">Conoce cómo funciona</a><a class="btn secondary" href="#seguimiento">Consultar mi pedido</a></div>
+  <div class="micro">Pensado para emprendedores, equipos y empresas en crecimiento.</div>
+ </div>
+ <div class="visual">
+  <div class="dashboard">
+   <div class="dashhead"><strong>Resumen de tu negocio</strong><span class="live">● DEMO EN VIVO</span></div>
+   <div class="stats">
+    <div class="stat"><small>Ingresos del periodo</small><b>$48,290</b><span class="up">↗ 12.8% vs. periodo anterior</span></div>
+    <div class="stat"><small>Horas ahorradas</small><b>126 h</b><span class="up">↗ 18% este mes</span></div>
+    <div class="stat"><small>Procesos activos</small><b>24</b><span class="up">● Funcionando</span></div>
+    <div class="stat"><small>Oportunidades</small><b>38</b><span class="up">↗ 9 nuevas hoy</span></div>
+   </div>
+   <div class="chart"><label>Actividad semanal · datos ilustrativos</label><div class="bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:67%"></i><i style="height:57%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:75%"></i><i style="height:91%"></i></div></div>
+  </div>
+  <div class="float">Productividad estimada<b>+32.4%</b><span style="color:#9eabbc">Ejemplo de panel</span></div>
+ </div>
+</section>
+<div class="trusted">SOLUCIONES DIGITALES PARA TU NEGOCIO <strong>VENTAS</strong><strong>OPERACIONES</strong><strong>FINANZAS</strong><strong>CRECIMIENTO</strong></div>
+<section class="wrap section" id="soluciones">
+ <div class="sectionhead"><div class="eyebrow">Todo conectado</div><h2>Tu negocio, con <span class="gradient">menos fricción.</span></h2><p>Servicios digitales para presentar tu negocio, promocionar tus productos y llegar a más clientes.</p></div>
+ <div class="grid3">
+  <article class="feature"><div class="ico">✦</div><h3>Automatización inteligente</h3><p>Organiza tareas repetitivas, crea flujos de trabajo y reduce errores operativos.</p></article>
+  <article class="feature"><div class="ico">⌁</div><h3>Datos que dan claridad</h3><p>Reúne indicadores importantes en un panel sencillo para detectar avances y áreas de mejora.</p></article>
+  <article class="feature"><div class="ico">◎</div><h3>Seguimiento comercial</h3><p>Centraliza prospectos, registra conversaciones y evita que oportunidades se queden olvidadas.</p></article>
+ </div>
+</section>
+<section class="section" id="como-funciona">
+ <div class="wrap">
+  <div class="sectionhead"><div class="eyebrow">Empieza en tres pasos</div><h2>De la idea a la acción.</h2><p>No necesitas cambiar todo tu negocio de un día para otro. Empieza por el proceso que más tiempo te quita.</p></div>
+  <div class="steps">
+   <article class="step"><div class="num">01 / IDENTIFICA</div><h3>Encuentra el cuello de botella</h3><p>Detecta qué tareas consumen tiempo, frenan ventas o generan errores.</p></article>
+   <article class="step"><div class="num">02 / CONFIGURA</div><h3>Diseña tu flujo</h3><p>Define pasos, responsables y reglas para que el trabajo avance con orden.</p></article>
+   <article class="step"><div class="num">03 / MEJORA</div><h3>Mide el resultado</h3><p>Revisa tus indicadores y ajusta el proceso con base en resultados reales.</p></article>
+  </div>
+ </div>
+</section>
+<section class="wrap section" id="crear-con-ia">
+ <div class="ai-card">
+  <div class="eyebrow">NEXORA AI · Asistente creativo</div>
+  <h2 style="font-size:clamp(30px,4vw,42px);margin:10px 0">Crea tu proyecto con IA</h2>
+  <p style="color:var(--muted)">Describe tu negocio y elige qué necesitas. Gemini preparará una propuesta inicial para que puedas revisarla.</p>
+  <form class="ai-form" id="aiForm">
+   <div><label for="aiService">¿Qué quieres crear?</label><select id="aiService" required><option value="website">Página web básica</option><option value="catalog">Catálogo digital</option><option value="menu">Menú digital</option><option value="logo">Propuesta de logotipo</option><option value="advertising">Publicidad para redes sociales</option></select></div>
+   <div><label for="aiBusiness">Nombre de tu negocio</label><input id="aiBusiness" maxlength="100" required placeholder="Ej. Cafetería Luna"></div>
+   <div class="full"><label for="aiDetails">Cuéntanos sobre tu negocio y lo que necesitas</label><textarea id="aiDetails" maxlength="5000" required placeholder="Describe tus productos o servicios, público, estilo, colores, precios, ubicación y datos que quieras incluir..."></textarea></div>
+   <div class="full"><button class="btn primary" id="aiGenerate" type="submit">✦ Generar propuesta con IA</button></div>
+  </form>
+  <p class="ai-note" id="aiMessage" role="status" aria-live="polite">La IA genera una propuesta inicial en texto. Los archivos gráficos finales y la publicación de una web requieren revisión y preparación adicional.</p>
+  <pre class="ai-result" id="aiResult" hidden></pre>
+ </div>
+</section>
+
+<section class="section pricing" id="precios">
+  <div class="wrap">
+   <div class="sectionhead">
+    <div class="eyebrow">Catálogo de servicios digitales</div>
+    <h2>Haz crecer tu negocio con <span class="gradient">NEXORA.</span></h2>
+    <p>Elige el servicio que necesitas. Selecciona “Contratar” y tus datos se prepararán en el formulario de pedido.</p>
+   </div>
+   <div class="grid3">
+    <article class="pricecard">
+     <h3>Página web básica</h3><div class="price">$1,499 <span>MXN · pago único</span></div>
+     <p>Una presencia profesional para que tus clientes conozcan tu negocio.</p>
+     <ul><li>Página de presentación</li><li>Información y datos de contacto</li><li>Diseño adaptable a celular</li><li>Sección de servicios o productos</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Página web básica',1499)">Contratar servicio</button>
+    </article>
+    <article class="pricecard">
+     <h3>Diseño de logotipo</h3><div class="price">$399 <span>MXN · pago único</span></div>
+     <p>Una identidad visual para que tu negocio tenga una imagen propia.</p>
+     <ul><li>Diseño de logotipo personalizado</li><li>Propuesta visual para tu marca</li><li>Archivo digital para uso en redes</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Diseño de logotipo',399)">Contratar servicio</button>
+    </article>
+    <article class="pricecard popular">
+     <span class="tag">POPULAR</span><h3>Menú digital</h3><div class="price">$499 <span>MXN · pago único</span></div>
+     <p>Presenta tus platillos o productos de forma clara y atractiva.</p>
+     <ul><li>Diseño de menú digital</li><li>Productos y precios</li><li>Imágenes proporcionadas por el cliente</li><li>Formato para compartir</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Menú digital',499)">Contratar servicio</button>
+    </article>
+    <article class="pricecard">
+     <h3>Catálogo digital</h3><div class="price">$699 <span>MXN · pago único</span></div>
+     <p>Muestra tus productos o servicios en un catálogo fácil de compartir.</p>
+     <ul><li>Diseño de catálogo digital</li><li>Productos y descripciones</li><li>Precios e imágenes proporcionadas</li><li>Archivo listo para compartir</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Catálogo digital',699)">Contratar servicio</button>
+    </article>
+    <article class="pricecard">
+     <h3>Publicidad digital</h3><div class="price">$149 <span>MXN · por diseño</span></div>
+     <p>Una publicación promocional para tus redes sociales.</p>
+     <ul><li>Un diseño publicitario</li><li>Texto promocional proporcionado o acordado</li><li>Formato para redes sociales</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Publicidad digital (1 diseño)',149)">Contratar servicio</button>
+    </article>
+    <article class="pricecard">
+     <h3>Paquete de redes sociales</h3><div class="price">$599 <span>MXN · por paquete</span></div>
+     <p>Mantén activa la imagen de tu negocio con cinco diseños.</p>
+     <ul><li>Cinco diseños promocionales</li><li>Estilo visual coordinado</li><li>Formatos para redes sociales</li></ul>
+     <button class="btn primary" type="button" onclick="orderService('Paquete de redes sociales (5 diseños)',599)">Contratar servicio</button>
+    </article>
+   </div>
+   <p class="micro" style="margin-top:18px">Precios iniciales. El dominio, alojamiento web, cambios adicionales, impresión y servicios externos no están incluidos, salvo que se acuerde por escrito.</p>
+  </div>
+ </section>
+
+<section class="wrap section" id="seguimiento">
+ <div class="tracking-card">
+  <div class="eyebrow">Seguimiento NEXORA</div>
+  <h2 style="font-size:clamp(30px,4vw,42px);margin:10px 0">Consulta tu pedido</h2>
+  <p style="color:var(--muted)">Escribe el código que recibiste y el mismo WhatsApp o correo que registraste al comprar. No necesitas crear una cuenta.</p>
+  <form class="tracking-form" id="trackingForm">
+   <div><label for="trackCode">Código de pedido</label><input id="trackCode" autocomplete="off" placeholder="Ej. NX-ABC123-ABCD" required></div>
+   <div><label for="trackContact">WhatsApp o correo registrado</label><input id="trackContact" autocomplete="email" placeholder="El mismo dato de tu compra" required></div>
+   <button class="btn primary" id="trackButton" type="submit">Consultar pedido</button>
+  </form>
+  <p class="micro" id="trackMessage" role="status" aria-live="polite"></p>
+  <div class="tracking-result" id="trackingResult" hidden aria-live="polite"></div>
+  <div id="customerChat" class="tracking-result" hidden style="margin-top:16px">
+   <h3>Chat privado de tu pedido · NEXORA IA</h3>
+   <p class="track-note">La IA trabaja únicamente en el servicio que contrataste. Tus mensajes quedan guardados para continuar después.</p>
+   <div id="chatHistory" style="display:grid;gap:9px;max-height:360px;overflow:auto;margin:14px 0"></div>
+   <form id="chatForm" style="display:grid;gap:10px"><textarea id="chatMessage" maxlength="4000" required placeholder="Escribe aquí los detalles o cambios de tu proyecto…" style="width:100%;min-height:90px;background:#080e17;color:white;border:1px solid var(--line);border-radius:12px;padding:12px"></textarea><button class="btn primary" id="chatSend" type="submit">Enviar mensaje a NEXORA IA</button></form>
+   <p id="chatStatus" class="micro" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section faq">
+ <div class="sectionhead"><div class="eyebrow">Preguntas frecuentes</div><h2>Antes de empezar.</h2></div>
+</section>
+<section class="wrap" id="contacto"><div class="cta"><h2>Haz que tu próxima etapa empiece hoy.</h2><p>Elige un servicio digital y envíanos tu pedido para comenzar.</p><button class="btn" onclick="contact()">Quiero empezar ↗</button></div></section>
+
+<section class="wrap payment-wrap" id="pago">
+ <div class="payment-card">
+  <div class="eyebrow">Pago por transferencia</div>
+  <h2>Transfiere de forma sencilla</h2>
+  <p>Realiza tu transferencia SPEI y después selecciona tu comprobante para tenerlo listo.</p>
+  <div class="bankdata">
+   <div class="bankrow"><span>Banco</span><strong>Afirme</strong></div>
+   <div class="bankrow"><span>Titular</span><strong>Josefat Isaías</strong></div>
+   <div class="bankrow"><span>CLABE interbancaria</span><strong class="clabe" id="paymentClabe">062075008488374909</strong></div>
+   <button class="btn primary" type="button" onclick="copyClabe()">Copiar CLABE</button>
+  </div>
+  <div class="uploadbox">
+   <label for="buyerName"><strong>Tu nombre</strong></label>
+   <input id="buyerName" type="text" placeholder="Nombre de quien realizó el pago" autocomplete="name" required>
+    <label for="buyerContact"><strong>WhatsApp o correo (para contactarte)</strong></label>
+    <input id="buyerContact" type="text" placeholder="Tu número o correo" required>
+   <label for="orderDetail"><strong>¿Qué servicio compraste?</strong></label>
+   <input id="orderDetail" type="text" placeholder="Nombre del servicio o número de pedido">
+   <label for="paidAmount"><strong>Importe transferido (MXN)</strong></label>
+   <input id="paidAmount" type="number" min="1" step="0.01" placeholder="Ej. 499">
+   <label for="proof"><strong>Selecciona tu comprobante</strong></label>
+   <input id="proof" type="file" accept="image/*,.pdf">
+   <img id="proofPreview" class="preview" alt="Vista previa del comprobante seleccionado">
+   <button class="btn primary" id="submitOrder" type="button" onclick="submitNexoraOrder()">Enviar pedido y comprobante ↗</button>
+    <p class="micro" id="orderResult" aria-live="polite"></p>
+   <div class="notice">Tu pedido y comprobante se envían a NEXORA. El pago se verifica manualmente; al confirmarse, se habilita el chat privado con IA para ese pedido.</div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="wrap footer"><div>© <span id="year"></span> NEXORA. Servicios digitales.</div><div>Privacidad · Términos · Contacto</div><div>Hecho para crecer con intención.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+const aiForm=$('aiForm');
+if(aiForm){
+ aiForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=$('aiGenerate'),message=$('aiMessage'),result=$('aiResult');
+  const payload={service:$('aiService').value,business:$('aiBusiness').value.trim(),details:$('aiDetails').value.trim()};
+  if(!payload.business||!payload.details){message.textContent='Completa el nombre y la descripción de tu negocio.';return;}
+  button.disabled=true;button.textContent='Generando propuesta…';message.textContent='La IA está preparando tu propuesta. Puede tardar unos segundos.';result.hidden=true;result.textContent='';
+  try{
+   const response=await fetch('/.netlify/functions/nexora-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const data=await response.json().catch(()=>({error:'El servidor devolvió una respuesta no válida.'}));
+   if(!response.ok)throw new Error(data.error||'No se pudo generar la propuesta.');
+   result.textContent=data.text||'La IA no devolvió contenido. Inténtalo nuevamente.';result.hidden=false;message.textContent='Propuesta generada. Revísala y guarda el contenido que quieras conservar.';
+  }catch(error){message.textContent=error.message||'Ocurrió un error de conexión. Inténtalo nuevamente.';}
+  finally{button.disabled=false;button.textContent='✦ Generar propuesta con IA';}
+ });
+}
+
+let toastTimer;function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+function orderService(service, amount){
+  $('orderDetail').value = service;
+  $('paidAmount').value = amount;
+  $('pago').scrollIntoView({behavior:'smooth', block:'start'});
+  notify('Seleccionaste '+service+'. Completa tus datos para enviar el pedido.');
+}
+function contact(){document.getElementById('precios').scrollIntoView({behavior:'smooth'});}
+function copyClabe(){const value=$('paymentClabe').textContent.trim();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>notify('CLABE copiada.')).catch(()=>notify('No se pudo copiar; selecciona la CLABE manualmente.'));}else{notify('Mantén presionada la CLABE para copiarla.');}}
+function trackerStatus(status){
+ const map={pending:{index:0,label:'En espera de pago',note:'Recibimos tu solicitud. Estamos esperando confirmar el pago.'},paid:{index:1,label:'Pago confirmado',note:'Tu pago fue confirmado. Tu pedido está listo para comenzar.'},in_progress:{index:2,label:'En proceso',note:'Estamos trabajando en tu servicio.'},final_review:{index:3,label:'Revisión final',note:'Estamos revisando los últimos detalles de tu pedido.'},completed:{index:4,label:'Entregado',note:'Tu trabajo está terminado. Revisa el enlace o archivo de entrega que te compartimos.'},rejected:{index:-1,label:'Necesita atención',note:'No pudimos confirmar el pedido o el pago. Ponte en contacto con NEXORA para revisarlo.'}};
+ return map[status]||map.pending;
+}
+let activeChat={code:'',contact:''};
+function renderTracking(order){
+ const meta=trackerStatus(order.status), steps=['Pedido recibido','Pago confirmado','En proceso','Revisión final','Entregado'];
+ const active=order.status==='pending'?0:order.status==='paid'?1:order.status==='in_progress'?2:order.status==='final_review'?3:order.status==='completed'?4:-1;
+ const html=steps.map((label,i)=>{const done=active>=i&&active!==-1;const current=i===active;return `<div class="track-step ${done?'done':''} ${current?'current':''}"><span class="track-dot">${done?'✓':i+1}</span><span>${label}</span></div>`}).join('');
+ const result=$('trackingResult');result.hidden=false;
+ result.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><strong>Pedido ${escapeHtml(order.order_code)}</strong><span class="live">${escapeHtml(meta.label)}</span></div><h3 style="margin:12px 0 4px">${escapeHtml(order.service)}</h3><div class="track-steps">${html}</div><p class="track-note"><strong>Estado actual:</strong> ${escapeHtml(meta.note)}</p><p class="micro">Última actualización: ${new Date(order.updated_at||order.created_at).toLocaleString('es-MX')}</p>`;
+ const chat=$('customerChat'); chat.hidden = !['paid','in_progress','final_review','completed'].includes(order.status);
+ if(chat.hidden){activeChat={code:'',contact:''};} else {activeChat={code:order.order_code,contact:$('trackContact').value.trim()};loadChat();}
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function addChatBubble(role,content,created){
+ const box=document.createElement('div');box.style.cssText='padding:12px;border-radius:12px;background:'+(role==='assistant'?'#c7ff6512':'#ffffff0b')+';border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere';
+ const head=document.createElement('strong');head.textContent=role==='assistant'?'NEXORA IA':'Tú';box.appendChild(head);
+ const body=document.createElement('div');body.textContent=content;body.style.marginTop='5px';box.appendChild(body);
+ if(created){const time=document.createElement('small');time.className='micro';time.textContent=new Date(created).toLocaleString('es-MX');box.appendChild(time);}
+ $('chatHistory').appendChild(box);
+}
+async function chatRequest(payload){
+ const r=await fetch('/.netlify/functions/nexora-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,orderCode:activeChat.code,contact:activeChat.contact})});
+ const data=await r.json().catch(()=>({error:'Respuesta no válida del servidor.'}));if(!r.ok)throw new Error(data.error||'No se pudo conectar con el chat.');return data;
+}
+async function loadChat(){
+ if(!activeChat.code)return;$('chatStatus').textContent='Cargando conversación…';$('chatHistory').innerHTML='';
+ try{const data=await chatRequest({action:'history'});(data.messages||[]).forEach(m=>addChatBubble(m.role,m.content,m.created_at));$('chatStatus').textContent='Conversación guardada. Puedes continuar aquí cuando quieras.';}
+ catch(e){$('chatStatus').textContent=e.message;}
+}
+$('chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const input=$('chatMessage'),button=$('chatSend'),message=input.value.trim();if(!message||!activeChat.code)return;
+ button.disabled=true;$('chatStatus').textContent='NEXORA IA está respondiendo…';addChatBubble('user',message);input.value='';
+ try{const data=await chatRequest({action:'send',message});addChatBubble('assistant',data.answer);$('chatStatus').textContent='Mensaje guardado.';}
+ catch(err){$('chatStatus').textContent=err.message;}
+ finally{button.disabled=false;}
+});
+
+async function lookupOrder(code,contact){
+ const msg=$('trackMessage'),btn=$('trackButton'),result=$('trackingResult');result.hidden=true;msg.textContent='Buscando tu pedido…';btn.disabled=true;
+ try{const client=window.supabase.createClient(window.NEXORA_CONFIG.supabaseUrl,window.NEXORA_CONFIG.supabaseAnonKey);const {data,error}=await client.rpc('nexora_track_order',{p_order_code:code.trim(),p_customer_contact:contact.trim()});if(error)throw error;const order=Array.isArray(data)?data[0]:data;if(!order){msg.textContent='No encontramos el pedido. Revisa el código y el WhatsApp o correo registrado.';return;}msg.textContent='Pedido encontrado.';renderTracking(order);}
+ catch(err){console.error(err);msg.textContent='No se pudo consultar. La función de seguimiento puede estar pendiente de instalar en Supabase.';}
+ finally{btn.disabled=false;}
+}
+$('trackingForm').addEventListener('submit',e=>{e.preventDefault();lookupOrder($('trackCode').value,$('trackContact').value);});
+async function submitNexoraOrder(){
+  const name=$('buyerName').value.trim(), contact=$('buyerContact').value.trim(), detail=$('orderDetail').value.trim(), amount=Number($('paidAmount').value), file=$('proof').files[0];
+  const result=$('orderResult'), button=$('submitOrder');
+  if(!name||!contact||!detail||!Number.isFinite(amount)||amount<=0||!file){notify('Completa nombre, WhatsApp o correo, servicio, importe y comprobante.');return;}
+  if(file.size>5*1024*1024){notify('El comprobante debe pesar máximo 5 MB.');return;}
+  if(!(['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))){notify('Usa una imagen JPG, PNG, WEBP o un PDF.');return;}
+  if(!window.NEXORA_CONFIG?.supabaseUrl||!window.NEXORA_CONFIG?.supabaseAnonKey){
+    const msg='La página aún no está conectada. Configura config.js y Supabase para recibir pedidos en el panel.';
+    result.textContent=msg; notify('Falta configurar la base de datos.'); return;
+  }
+  button.disabled=true;button.textContent='Enviando pedido…';
+  try{
+    const client=window.supabase.createClient(window.NEXORA_CONFIG.supabaseUrl,window.NEXORA_CONFIG.supabaseAnonKey);
+    const code='NX-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    const ext=file.name.split('.').pop().toLowerCase();
+    const path=`${new Date().toISOString().slice(0,10)}/${code}.${ext}`;
+    const {error:upErr}=await client.storage.from('nexora-proofs').upload(path,file,{contentType:file.type,upsert:false});
+    if(upErr) throw upErr;
+    const {error}=await client.from('orders').insert({order_code:code,customer_name:name,customer_contact:contact||null,service:detail,amount_mxn:amount,proof_path:path,status:'pending'});
+    if(error){await client.storage.from('nexora-proofs').remove([path]);throw error;}
+    result.textContent=`Pedido ${code} recibido. Guarda este código. Tu pago queda pendiente de verificación.`;
+    $('trackCode').value=code;$('trackContact').value=contact;
+    notify('Pedido enviado correctamente. Ya puedes consultar su estado.');
+    $('seguimiento').scrollIntoView({behavior:'smooth',block:'start'});
+    await lookupOrder(code,contact);
+    $('buyerName').value='';$('buyerContact').value='';$('orderDetail').value='';$('paidAmount').value='';$('proof').value='';$('proofPreview').style.display='none';
+  }catch(err){console.error(err);result.textContent='No se pudo enviar. Revisa tu conexión o intenta más tarde.';notify('No se pudo enviar el pedido.');}
+  finally{button.disabled=false;button.textContent='Enviar pedido y comprobante ↗';}
+}
+$('proof').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];const img=$('proofPreview');if(!file){img.style.display='none';img.removeAttribute('src');return;}if(file.type.startsWith('image/')){img.src=URL.createObjectURL(file);img.style.display='block';}else{img.style.display='none';notify('PDF seleccionado. Recuerda que todavía no se envía.');}});
+</script>
+</body>
+</html>

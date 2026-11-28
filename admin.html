@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>NEXORA | Administración</title>
+<style>
+:root{--bg:#080b12;--panel:#121a26;--line:#ffffff18;--txt:#f4f7fb;--muted:#a4afc0;--lime:#c7ff65;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.12em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.muted{color:var(--muted)}
+input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line)}
+input,select{background:#080e17;color:white;width:100%;margin:6px 0 14px}
+button{cursor:pointer;background:var(--lime);color:#111;font-weight:800;border:0}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#263243;color:white}
+.danger{background:#4a2428;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#080e17;padding:16px;border-radius:12px}
+.stat b{display:block;font-size:26px}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;align-items:center}
+.actions select{min-width:130px;margin:0}
+.hidden{display:none!important}
+.status{font-size:12px;color:var(--lime)}
+a{color:var(--lime)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div class="brand">NEXORA <span class="muted">/ ADMINISTRACIÓN</span></div>
+  <div><a href="index.html">Ver tienda</a> <button id="logout" class="secondary hidden">Cerrar sesión</button></div>
+</header>
+
+<section id="loginBox" class="card" style="max-width:440px;margin:50px auto">
+  <h2>Acceso administrador</h2>
+  <p class="muted">Inicia sesión con el usuario administrador creado en Supabase.</p>
+  <label for="email">Correo</label>
+  <input id="email" type="email" autocomplete="username">
+  <label for="password">Contraseña</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button id="login">Entrar</button>
+  <p id="loginMsg" class="muted" aria-live="polite"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="card">
+    <div class="top">
+      <div><h1>Panel de pedidos</h1><p class="muted">Pedidos recibidos y comprobantes. Verifica cada transferencia directamente en Afirme.</p></div>
+      <button id="refresh" class="secondary">Actualizar</button>
+    </div>
+    <div class="grid">
+      <div class="stat"><span class="muted">Pedidos totales</span><b id="total">0</b></div>
+      <div class="stat"><span class="muted">Pendientes</span><b id="pending">0</b></div>
+      <div class="stat"><span class="muted">Pagos confirmados</span><b id="paid">0</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="top"><h2>Pedidos</h2><button id="csv" class="secondary">Exportar CSV</button></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Servicio</th><th>Importe</th><th>Comprobante</th><th>Estado</th><th>Acción</th><th>Chat IA</th></tr></thead>
+        <tbody id="orders"><tr><td colspan="8" class="muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <p id="dashMsg" class="muted" aria-live="polite"></p>
+    <div id="chatViewer" class="card hidden"><h3 id="chatTitle">Conversación del pedido</h3><div id="chatMessages" style="display:grid;gap:8px;white-space:pre-wrap"></div></div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let sb = null;
+let rows = [];
+
+function message(id, text) {
+  $(id).textContent = text;
+}
+
+async function init() {
+  const config = window.NEXORA_CONFIG;
+
+  if (!config || !config.supabaseUrl || !config.supabaseAnonKey) {
+    message('loginMsg', 'No se pudo leer config.js. Comprueba que esté en la carpeta principal del sitio.');
+    $('login').disabled = true;
+    return;
+  }
+
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    message('loginMsg', 'No se pudo cargar la biblioteca de Supabase. Recarga la página e inténtalo de nuevo.');
+    $('login').disabled = true;
+    return;
+  }
+
+  try {
+    sb = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const { data, error } = await sb.auth.getSession();
+    if (error) throw error;
+    if (data.session) show();
+  } catch (error) {
+    message('loginMsg', 'Error al conectar con Supabase: ' + (error.message || 'Error desconocido'));
+  }
+}
+
+function show() {
+  $('loginBox').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logout').classList.remove('hidden');
+  load();
+}
+
+$('login').onclick = async () => {
+  if (!sb) {
+    message('loginMsg', 'Supabase todavía no está conectado. Recarga la página.');
+    return;
+  }
+  $('login').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+  $('login').disabled = false;
+  if (error) message('loginMsg', 'No se pudo iniciar sesión: ' + error.message);
+  else show();
+};
+
+$('logout').onclick = async () => {
+  if (sb) await sb.auth.signOut();
+  location.reload();
+};
+$('refresh').onclick = load;
+
+async function load() {
+  if (!sb) return;
+  message('dashMsg', 'Actualizando…');
+  const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+
+  if (error) {
+    message('dashMsg', 'No se pudieron cargar los pedidos: ' + error.message);
+    return;
+  }
+
+  rows = data || [];
+  $('total').textContent = rows.length;
+  $('pending').textContent = rows.filter(x => x.status === 'pending').length;
+  $('paid').textContent = rows.filter(x => x.status === 'paid').length;
+
+  const body = $('orders');
+  body.innerHTML = '';
+
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="8" class="muted">Todavía no hay pedidos.</td></tr>';
+    message('dashMsg', '');
+    return;
+  }
+
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    const date = new Date(r.created_at).toLocaleString('es-MX');
+    tr.innerHTML = `<td><b>${esc(r.order_code)}</b><br><small>${esc(date)}</small></td>
+      <td>${esc(r.customer_name)}<br><small>${esc(r.customer_contact || 'Sin contacto')}</small></td>
+      <td>${esc(r.service)}</td>
+      <td>$${Number(r.amount_mxn).toFixed(2)} MXN</td>
+      <td><button class="secondary" data-proof="${esc(r.id)}">Ver archivo</button></td>
+      <td><div class="actions">
+        <select data-status="${esc(r.id)}">
+          <option value="pending">En espera de pago</option>
+          <option value="paid">Pago confirmado</option>
+          <option value="in_progress">En proceso</option>
+          <option value="final_review">Revisión final</option>
+          <option value="completed">Entregado</option>
+          <option value="rejected">Requiere atención</option>
+        </select>
+        <button data-save="${esc(r.id)}">Guardar</button>
+        <button class="danger" data-delete="${esc(r.id)}">Borrar</button>
+      </div></td><td><button class="secondary" data-chat="${esc(r.order_code)}">Ver chat</button></td>`;
+    body.appendChild(tr);
+    tr.querySelector('select').value = r.status;
+  }
+
+  body.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => proof(b.dataset.proof));
+  body.querySelectorAll('[data-save]').forEach(b => b.onclick = () => saveStatus(b.dataset.save));
+  body.querySelectorAll('[data-delete]').forEach(b => b.onclick = () => deleteOrder(b.dataset.delete));
+  body.querySelectorAll('[data-chat]').forEach(b => b.onclick = () => viewChat(b.dataset.chat));
+  message('dashMsg', 'Pedidos cargados.');
+}
+
+
+async function viewChat(code) {
+  const panel=$('chatViewer'); panel.classList.remove('hidden'); $('chatTitle').textContent='Conversación del pedido '+code; $('chatMessages').textContent='Cargando…';
+  const {data,error}=await sb.from('nexora_chat_messages').select('role,content,created_at').eq('order_code',code).order('created_at',{ascending:true});
+  if(error){$('chatMessages').textContent='No se pudo cargar el chat: '+error.message;return;}
+  $('chatMessages').innerHTML='';
+  if(!data?.length){$('chatMessages').textContent='Este pedido todavía no tiene mensajes.';return;}
+  for(const m of data){const item=document.createElement('div');item.style.cssText='padding:12px;border:1px solid #ffffff20;border-radius:10px;background:#080e17';const title=document.createElement('b');title.textContent=(m.role==='assistant'?'NEXORA IA':'Cliente')+' · '+new Date(m.created_at).toLocaleString('es-MX');const body=document.createElement('p');body.textContent=m.content;item.append(title,body);$('chatMessages').appendChild(item);}
+}
+
+async function deleteOrder(id) {
+  const order = rows.find(x => String(x.id) === String(id));
+  if (!order) return;
+  if (!confirm(`¿Seguro que quieres borrar el pedido ${order.order_code}? Esta acción no se puede deshacer.`)) return;
+  const { error } = await sb.from('orders').delete().eq('id', id);
+  if (error) {
+    message('dashMsg', 'No se pudo borrar el pedido: ' + error.message);
+    return;
+  }
+  message('dashMsg', 'Pedido eliminado.');
+  load();
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+async function proof(id) {
+  const r = rows.find(x => String(x.id) === String(id));
+  if (!r || !r.proof_path) {
+    message('dashMsg', 'Este pedido no tiene un comprobante adjunto.');
+    return;
+  }
+  const { data, error } = await sb.storage.from('nexora-proofs').createSignedUrl(r.proof_path, 300);
+  if (error) {
+    message('dashMsg', 'No se pudo abrir el comprobante: ' + error.message);
+    return;
+  }
+  window.open(data.signedUrl, '_blank', 'noopener');
+}
+
+async function saveStatus(id) {
+  const select = document.querySelector(`[data-status="${CSS.escape(String(id))}"]`);
+  if (!select) return;
+  const { error } = await sb.from('orders')
+    .update({ status: select.value, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (error) {
+    message('dashMsg', 'No se pudo actualizar el estado: ' + error.message);
+    return;
+  }
+  message('dashMsg', 'Estado actualizado.');
+  if (select.value === 'paid') {
+    const order=rows.find(x=>String(x.id)===String(id));
+    if(order){ const phone=String(order.customer_contact||'').replace(/\D/g,''); if(phone.length>=10){ const full=phone.length===10?'52'+phone:phone; const text=encodeURIComponent(`Hola ${order.customer_name}, NEXORA confirmó el pago de tu pedido ${order.order_code} (${order.service}). Ya puedes entrar a nuestra página, consultar tu pedido y usar el chat privado con NEXORA IA.`); window.open(`https://wa.me/${full}?text=${text}`,'_blank','noopener'); } }
+  }
+  load();
+}
+
+$('csv').onclick = () => {
+  const cols = ['order_code', 'created_at', 'customer_name', 'customer_contact', 'service', 'amount_mxn', 'status'];
+  const csv = [cols.join(','), ...rows.map(r => cols.map(k =>
+    '"' + String(r[k] ?? '').replaceAll('"', '""') + '"'
+  ).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'nexora-pedidos.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+init();
+</script>
+</body>
+</html>
